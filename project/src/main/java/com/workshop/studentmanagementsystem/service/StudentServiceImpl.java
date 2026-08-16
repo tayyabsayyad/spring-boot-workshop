@@ -1,5 +1,6 @@
 package com.workshop.studentmanagementsystem.service;
 
+import com.workshop.studentmanagementsystem.exception.StudentNotFoundException;
 import com.workshop.studentmanagementsystem.model.Student;
 import com.workshop.studentmanagementsystem.repository.StudentRepository;
 import org.springframework.stereotype.Service;
@@ -26,7 +27,8 @@ public class StudentServiceImpl implements StudentService {
 
     @Override
     public Student getStudentById(Long id) {
-        return studentRepository.findById(id).orElse(null);
+        return studentRepository.findById(id)
+                .orElseThrow(() -> new StudentNotFoundException(id));
     }
 
     @Override
@@ -37,19 +39,18 @@ public class StudentServiceImpl implements StudentService {
     @Override
     public Student updateStudent(Long id, Student student) {
         if (!studentRepository.existsById(id)) {
-            return null;
+            throw new StudentNotFoundException(id);
         }
         student.setId(id);
         return studentRepository.save(student);
     }
 
     @Override
-    public boolean deleteStudent(Long id) {
+    public void deleteStudent(Long id) {
         if (!studentRepository.existsById(id)) {
-            return false;
+            throw new StudentNotFoundException(id);
         }
         studentRepository.deleteById(id);
-        return true;
     }
 
 }

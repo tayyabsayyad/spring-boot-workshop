@@ -8,12 +8,21 @@ public interface StudentService {
 
     List<Student> getAllStudents();
 
+    /**
+     * @throws com.workshop.studentmanagementsystem.exception.StudentNotFoundException if no student has the given id
+     */
     Student getStudentById(Long id);
 
     Student addStudent(Student student);
 
+    /**
+     * @throws com.workshop.studentmanagementsystem.exception.StudentNotFoundException if no student has the given id
+     */
     Student updateStudent(Long id, Student student);
 
-    boolean deleteStudent(Long id);
+    /**
+     * @throws com.workshop.studentmanagementsystem.exception.StudentNotFoundException if no student has the given id
+     */
+    void deleteStudent(Long id);
 
 }
