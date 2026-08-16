@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Students - Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/students.css}">
+</head>
+<body>
+<h1>Students</h1>
+<a class="button" th:href="@{/students/new}">+ Add Student</a>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="student : ${students}">
+        <td th:text="${student.id}">1</td>
+        <td th:text="${student.name}">Name</td>
+        <td th:text="${student.email}">Email</td>
+        <td th:text="${student.course}">Course</td>
+        <td class="actions">
+            <a class="button" th:href="@{/students/{id}/edit(id=${student.id})}">Edit</a>
+            <form th:action="@{/students/{id}/delete(id=${student.id})}" method="post">
+                <button type="submit" class="button danger"
+                        onclick="return confirm('Delete this student?');">Delete</button>
+            </form>
+        </td>
+    </tr>
+    <tr th:if="${#lists.isEmpty(students)}">
+        <td colspan="5">No students yet. Click "Add Student" to create one.</td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

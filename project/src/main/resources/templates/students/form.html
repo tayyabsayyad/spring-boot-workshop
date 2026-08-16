@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="${student.id} != null ? 'Edit Student' : 'Add Student'">Student Form</title>
+    <link rel="stylesheet" th:href="@{/css/students.css}">
+</head>
+<body>
+<h1 th:text="${student.id} != null ? 'Edit Student' : 'Add Student'">Student Form</h1>
+
+<form th:action="${student.id} != null ? @{/students/{id}/edit(id=${student.id})} : @{/students}"
+      th:object="${student}" method="post">
+
+    <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" th:field="*{name}">
+        <span class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></span>
+    </div>
+
+    <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" th:field="*{email}">
+        <span class="error" th:if="${#fields.hasErrors('email')}" th:errors="*{email}"></span>
+    </div>
+
+    <div>
+        <label for="course">Course</label>
+        <input type="text" id="course" th:field="*{course}">
+        <span class="error" th:if="${#fields.hasErrors('course')}" th:errors="*{course}"></span>
+    </div>
+
+    <button type="submit" class="button">Save</button>
+    <a th:href="@{/students}">Cancel</a>
+</form>
+</body>
+</html>
