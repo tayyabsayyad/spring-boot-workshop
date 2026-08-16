@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Student Management System</title>
+    <link rel="stylesheet" th:href="@{/css/students.css}">
+</head>
+<body>
+<h1>Student Management System</h1>
+<p th:text="${greeting}">Hello, Student! Welcome to the Student Management System.</p>
+
+<p>
+    This project started as a single "Hello, World" endpoint in Session 01 and grew, session by
+    session, into the same data reachable through three different interfaces:
+</p>
+
+<table>
+    <thead>
+    <tr>
+        <th>Interface</th>
+        <th>Built in</th>
+        <th>Link</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr>
+        <td>Server-rendered UI (Thymeleaf)</td>
+        <td>Session 06</td>
+        <td><a class="button" th:href="@{/students}">/students</a></td>
+    </tr>
+    <tr>
+        <td>Client-rendered UI (Fetch API)</td>
+        <td>Session 07</td>
+        <td><a class="button" th:href="@{/app/index.html}">/app/index.html</a></td>
+    </tr>
+    <tr>
+        <td>Raw JSON REST API</td>
+        <td>Sessions 02-05</td>
+        <td><a class="button" th:href="@{/api/students}">/api/students</a></td>
+    </tr>
+    <tr>
+        <td>Database console (H2)</td>
+        <td>Session 04</td>
+        <td><a class="button" th:href="@{/h2-console}">/h2-console</a></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
