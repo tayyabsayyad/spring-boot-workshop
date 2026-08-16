@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Students (Fetch API) - Student Management System</title>
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+<h1>Students</h1>
+<p class="subtitle">
+    Same data as <a href="/students">the Thymeleaf version</a> and
+    <a href="/api/students">the raw JSON API</a> - this page is a plain static HTML file
+    that talks to <code>/api/students</code> with JavaScript's Fetch API.
+</p>
+
+<form id="student-form">
+    <input type="hidden" id="student-id">
+    <div>
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name">
+        <span class="error" id="name-error"></span>
+    </div>
+    <div>
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email">
+        <span class="error" id="email-error"></span>
+    </div>
+    <div>
+        <label for="course">Course</label>
+        <input type="text" id="course" name="course">
+        <span class="error" id="course-error"></span>
+    </div>
+    <button type="submit" id="submit-btn" class="button">Add Student</button>
+    <button type="button" id="cancel-btn" class="button" hidden>Cancel</button>
+</form>
+
+<p id="form-message" class="message"></p>
+
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Course</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody id="students-body">
+    </tbody>
+</table>
+
+<script src="app.js"></script>
+</body>
+</html>

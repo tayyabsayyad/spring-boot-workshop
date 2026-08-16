@@ -1,0 +1,80 @@
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    color: #1f2933;
+}
+
+h1 {
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: #52606d;
+    margin-bottom: 1.5rem;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1.5rem;
+}
+
+th, td {
+    text-align: left;
+    padding: 0.5rem 0.75rem;
+    border-bottom: 1px solid #d9dee3;
+}
+
+td.actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+form div {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="email"] {
+    width: 100%;
+    padding: 0.4rem;
+    border: 1px solid #d9dee3;
+    border-radius: 4px;
+    box-sizing: border-box;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid #3b6ef6;
+    border-radius: 4px;
+    background: #3b6ef6;
+    color: #fff;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.button.danger {
+    border-color: #c0392b;
+    background: #c0392b;
+}
+
+.error {
+    display: block;
+    color: #c0392b;
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+}
+
+.message {
+    color: #2e7d32;
+    min-height: 1.2rem;
+}
