@@ -12,4 +12,8 @@ public interface StudentService {
 
     Student addStudent(Student student);
 
+    Student updateStudent(Long id, Student student);
+
+    boolean deleteStudent(Long id);
+
 }

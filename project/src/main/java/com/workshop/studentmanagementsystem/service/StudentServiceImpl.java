@@ -44,4 +44,19 @@ public class StudentServiceImpl implements StudentService {
         return student;
     }
 
+    @Override
+    public Student updateStudent(Long id, Student student) {
+        if (!students.containsKey(id)) {
+            return null;
+        }
+        student.setId(id);
+        students.put(id, student);
+        return student;
+    }
+
+    @Override
+    public boolean deleteStudent(Long id) {
+        return students.remove(id) != null;
+    }
+
 }
